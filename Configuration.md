@@ -1,6 +1,6 @@
 ```config
 {
-	"ClusterName": "miningcore.com",									   
+    "ClusterName": "miningcore.com",									   
     "logging": {
         "level": "info",
         "enableConsoleLog": true,
