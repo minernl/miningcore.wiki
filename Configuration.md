@@ -1,18 +1,29 @@
 ```config
 {
+	"ClusterName": "miningcore.com",									   
     "logging": {
         "level": "info",
         "enableConsoleLog": true,
         "enableConsoleColors": true,
         // Log file name (full log) - can be null in which case log events are written to console (stdout)
-        "logFile": "core.log",
+        "logFile": "miningcore.log",
         // Log file name for API-requests - can be null in which case log events are written to either main logFile or console (stdout)
-        "apiLogFile": "api.log",
+        "apiLogFile": "miningcoreapi.log",
         // Folder to store log file(s)
         "logBaseDirectory": "/path/to/logs", // or c:\path\to\logs on Windows
         // If enabled, separate log file will be stored for each pool as <pool id>.log
         // in the above specific folder.
-        "perPoolLogFile": false
+        "perPoolLogFile": true
+    },
+    "statistics": {
+	// Stats broadcast (seconds)
+	"statsUpdateInterval": 60,
+	// Stats calculation window (minutes)
+	"hashrateCalculationWindow": 5,
+	// Stats DB cleanup interval (hours)
+	"statsCleanupInterval": 48,
+	// Stats history to cleanup is DB. older then x (days)
+	"statsDBCleanupHistory": 365
     },
     "banning": {
         // "integrated" or "iptables" (linux only - not yet implemented)
@@ -54,7 +65,7 @@
         "interval": 600,
         // Path to a file used to backup shares under emergency conditions, such as
         // database outage
-        "shareRecoveryFile": "recovered-shares.txt"
+        "shareRecoveryFile": "miningcore-recovered-shares.txt"
     },
     // API Settings
     "api": {
@@ -77,6 +88,7 @@
                 }
             ],
             // List of IP addresses excempt from rate-limiting (default: none)
+			// localhost 127.0.0.1 is always excluded even not mentioned here.
             "ipWhitelist": []
         }
     },
@@ -87,7 +99,7 @@
             "enabled": true,
             "coin": "dash",
             // Address to where block rewards are given (pool wallet)
-            "address": "yiZodEgQLbYDrWzgBXmfUUHeBVXBNr8rwR",
+            "address": "Xc2vm9SfRn8t1hyQgqi8Zrt3oFeGcQtw",
             // Block rewards go to the configured pool wallet address to later be paid out
             // to miners, except for a percentage that can go to, for examples,
             // pool operator(s) as pool fees or or to donations address. Addresses or hashed
@@ -96,8 +108,8 @@
             "rewardRecipients": [
                 {
                     // Pool wallet
-                    "address": "yiZodEgQLbYDrWzgBXmfUUHeBVXBNr8rwR",
-                    "percentage": 1.5
+                    "address": "Xc2vm9SfRn8t1hyQgqi8Zrt3oFeGcQtw",
+                    "percentage": 0.1
                 }
             ],
             // How often to poll RPC daemons for new blocks, in milliseconds
@@ -142,7 +154,7 @@
                     // networking overhead
                     "varDiff": {
                         // Minimum difficulty
-                        "minDiff": 0.01,
+                        "minDiff": 1,
                         // Maximum difficulty. Network difficulty will be used if it is lower than
                         // this. Set to null to disable.
                         "maxDiff": null,
@@ -151,7 +163,7 @@
                         // Check to see if we should retarget every this many seconds
                         "retargetTime": 90,
                         // Allow time to very this % from target without retargeting
-                        "variancePercent": 30,
+                        "variancePercent": 10,
                         // Do not alter difficulty by more than this during a single retarget in
                         // either direction
                         "maxDelta": 500
