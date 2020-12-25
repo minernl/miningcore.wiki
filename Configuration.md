@@ -2,6 +2,7 @@
 {
     "ClusterName": "miningcore.com",									   
     "logging": {
+        // Logging level "info" or "debug"
         "level": "info",
         "enableConsoleLog": true,
         "enableConsoleColors": true,
@@ -14,16 +15,6 @@
         // If enabled, separate log file will be stored for each pool as <pool id>.log
         // in the above specific folder.
         "perPoolLogFile": true
-    },
-    "statistics": {
-	// Stats broadcast (seconds)
-	"statsUpdateInterval": 60,
-	// Stats calculation window (minutes)
-	"hashrateCalculationWindow": 5,
-	// Stats DB cleanup interval (hours)
-	"statsCleanupInterval": 48,
-	// Stats history to cleanup is DB. older then x (days)
-	"statsDBCleanupHistory": 365
     },
     "banning": {
         // "integrated" or "iptables" (linux only - not yet implemented)
@@ -47,14 +38,14 @@
             "notifyBlockFound": true
         }
     },
-    // Where to persist shares and blocks to
+    // Database connection
     "persistence": {
         // Persist to postgresql database
         "postgres": {
             "host": "127.0.0.1",
             "port": 5432,
             "user": "miningcore",
-            "password": "yourpassword",
+            "password": "some-secure-password",
             "database": "miningcore"
         }
     },
@@ -78,19 +69,32 @@
         "metricsIpWhitelist": [],
         // Limit rate of requests to API on a per-IP basis
         "rateLimiting": {
-            "disabled": false, // disable rate-limiting all-together, be careful
-            // override default rate-limit rules, refer to https://github.com/stefanprodan/AspNetCoreRateLimit/wiki/IpRateLimitMiddleware#defining-rate-limit-rules
+            // disable rate-limiting all-together, be careful, do not disable in production
+            "disabled": false, 
+            // override default rate-limit rules, refer to 
+            // https://github.com/stefanprodan/AspNetCoreRateLimit/wiki/IpRateLimitMiddleware#defining-rate-limit-rules
             "rules": [
                 {
                     "Endpoint": "*",
                     "Period": "1s",
-                    "Limit": 5
+                    "Limit": 10
                 }
             ],
-            // List of IP addresses excempt from rate-limiting (default: none)
-			// localhost 127.0.0.1 is always excluded even not mentioned here.
+            // List of IP addresses excluded from rate-limiting (default: none)
+            // localhost 127.0.0.1 is always excluded even not mentioned here.
             "ipWhitelist": []
         }
+    },
+    // Pool & Miner performance Statistics
+    "statistics": {
+	// Interval to calculate the statistics (seconds)
+	"statsUpdateInterval": 60,
+	// Stats calculation window (minutes)
+	"hashrateCalculationWindow": 5,
+	// Stats DB cleanup interval (hours)
+	"statsCleanupInterval": 48,
+	// Stats history to cleanup is DB. older then x (days)
+	"statsDBCleanupHistory": 365
     },
     "pools": [
         {
@@ -181,8 +185,8 @@
                 {
                     "host": "127.0.0.1",
                     "port": 15001,
-                    "user": "user",
-                    "password": "pass",
+                    "user": "rpc-user",
+                    "password": "rpc-pass",
                     // Enable streaming Block Notifications via ZeroMQ messaging from Bitcoin
                     // Family daemons. Using this is highly recommended. The value of this option
                     // is a string that should match the value of the -zmqpubhashblock parameter
@@ -207,7 +211,7 @@
                 "minimumPayment": 0.01,
                 "payoutScheme": "PPLNS",
                 "payoutSchemeConfig": {
-                    "factor": 2.0
+                    "factor": 0.5
                 }
             }
         }
