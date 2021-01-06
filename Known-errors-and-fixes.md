@@ -1,6 +1,6 @@
 ### MiningCore logs show this warning or error:
 ---------------------------------------------------------------------------------------------------------------------------------------
-### ## # "[ShareRecorder] Fallback due to Npgsql: PostgresExeception (23514: no partition of relation 'shares' found for row)"
+### "[ShareRecorder] Fallback due to Npgsql: PostgresExeception (23514: no partition of relation 'shares' found for row)"
 
 Due to this shares are not registered in the database and no payments can be done.
 
