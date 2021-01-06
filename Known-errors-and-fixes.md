@@ -2,7 +2,7 @@
 ---------------------------------------------------------------------------------------------------------------------------------------
 ### "[ShareRecorder] Fallback due to Npgsql: PostgresExeception (23514: no partition of relation 'shares' found for row)"
 
-Due to this shares are not registered in the database and no payments can be done.
+Due to this, shares are not registered in the database and no payments can be done.
 
 **Solution:**
 Some database configuration is not done or does not exest for this coin
