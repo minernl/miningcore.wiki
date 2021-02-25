@@ -1,7 +1,3 @@
-## **MININGCORE WIKI**
-
-
-
 
 For more pool config examples, take a look here:
 
