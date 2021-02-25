@@ -10,6 +10,7 @@
 * auroracoin-sha256
 * auroracoin-skein
 * Axe
+* beyondcoin
 * Bitcoin
 * bitcoin-atom
 * bitcoin-cash
