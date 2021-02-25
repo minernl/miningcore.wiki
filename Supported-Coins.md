@@ -30,6 +30,7 @@
 * digibyte-sha256
 * digibyte-skein
 * dogecoin
+* einsteinium
 * elicoin
 * emark
 * ethereum
