@@ -1,7 +1,9 @@
 
 ### Donations
 
-This software comes with a built-in donation of 0.1% per block-reward to support the ongoing development of this project. You can also send donations directly to the developemers using the following accounts:
+Please help us to make this a great project by supporting in development.
+
+You can also send a donation to support the project with any expenses needed to achieve our goal making this the number one!
 
 * BTC: 3QT2WreQtanPHcMneg9LT2aH3s5nrSZsxr
 * LTC: LTVnLEv8Xj6emGbf981nTyN54Mnyjbfgrg
