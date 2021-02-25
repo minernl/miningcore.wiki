@@ -69,6 +69,7 @@
 * pyrk-x11
 * ravencoin
 * rosecoin
+* scholarship
 * shroud
 * sparkspay
 * sugarchain
